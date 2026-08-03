@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type JSX } from "react";
-import { NavLink } from "react-router";
+import { goToSection } from "../utils/scrollHelper";
+import { usePageStore } from "../stores/pageStore";
 
 type LinkProps = {
     link: string
@@ -10,31 +11,30 @@ type LinkProps = {
 export function Link(props: LinkProps): JSX.Element{
 
     const [isActive, setIsActive] = useState<boolean>(false)
-    const anchorRef = useRef<HTMLAnchorElement | null>(null)
+    const {currentPage} = usePageStore()
 
 
     useEffect(() => {
         function checkIsActive(){
-            if (!anchorRef.current) return
-            const anchor = anchorRef.current
-
-            if (anchor.classList.contains("active")){
+            if (currentPage === props.link){
                 setIsActive(true)
             }
             else{
                 setIsActive(false)
             }
-            
         }
         checkIsActive()
-    }, [])
+    }, [currentPage])
     
 
-    return <NavLink to={props.link} className={`relative`} ref={anchorRef}>
+    return <button  className={`relative group cursor-pointer`} 
+    onClick={() => goToSection(`${props.link}`)}
+    >
         {props.title}
         <div className={`
-            absolute bg-element h-0.5 rounded -bottom-1.5 origin-center transition ease-out duration-200
-            ${isActive ? "w-full" : "w-0"}
+            absolute w-0 bg-element h-0.5 rounded -bottom-1.5 origin-center
+            group-hover:animate-[animateAnchor_500ms_ease-out_forwards]
+            ${isActive ? "animate-[animateAnchor_500ms_ease-out_forwards]" : undefined }
         `}/>
-    </NavLink>
+    </button>
 }

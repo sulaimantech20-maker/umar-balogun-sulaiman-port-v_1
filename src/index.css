@@ -19,3 +19,16 @@
   --color-colortext-two: #1BB73F;
 
 }
+
+
+
+
+
+@keyframes animateAnchor {
+  from{
+    width: 0px;
+  }
+  to{
+    width: 100%;
+  }
+}
