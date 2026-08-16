@@ -4,7 +4,6 @@ import { useCheckIfOnPage } from "../hooks/useCheckIfOnPage";
 import { motion } from "motion/react"
 import portfolioImage from "../assets/my_portfolio_picture.png"
 
-
 export function About(): JSX.Element{
 
     const sectionRef = useRef<HTMLElement | null>(null)
@@ -13,6 +12,15 @@ export function About(): JSX.Element{
     const rightDivRef = useRef< HTMLDivElement | null>(null) 
 
     useCheckIfOnPage("about", sectionRef)
+
+    const handleDownloadResume = () => {
+        const resumeUrl = new URL("../assets/Umar_Balogun_Sulaiman_Resume.docx", import.meta.url).href;
+        const link = document.createElement("a");
+        link.href = resumeUrl;
+        link.download = "Umar_Balogun_Sulaiman_Resume.docx";
+        link.click();
+    }
+
 
     return <section id="about" ref={sectionRef}
     className={`
@@ -56,9 +64,11 @@ export function About(): JSX.Element{
                 <div className="mt-8">
                     <span className="text-colortext-two text-[24px] mr-2">3</span> Projects completed
                 </div>
-
-                <div className="perspective-[100000px] transform-3d">
-                    <motion.button className="text-xs text-white px-6 py-4 rounded uppercase tracking-widest mt-6 bg-black relative group perspective-1000px transform-3d translate-z-200 group overflow-hidden cursor-pointer"
+                
+                <div className="perspective-[100000px] transform-3d w-fit h-fit">
+                    <motion.button 
+                    onClick={handleDownloadResume}
+                    className="text-xs text-white px-6 py-4 rounded uppercase tracking-widest mt-6 bg-black relative group perspective-1000px transform-3d translate-z-200 group overflow-hidden cursor-pointer"
                     whileHover={{
                         rotateX: 10,
                         rotateY: 10,
