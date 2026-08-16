@@ -12,7 +12,7 @@ export function useCheckIfOnPage(page: string, component: RefObject<HTMLElement 
         const root = rootScroll.current
 
         function checkDistanceToTop(){
-            let distanceToTop = component.current?.getBoundingClientRect().top
+            const distanceToTop = component.current?.getBoundingClientRect().top
 
             if(!distanceToTop) return 
             if (distanceToTop >= -10 && distanceToTop <= 100)

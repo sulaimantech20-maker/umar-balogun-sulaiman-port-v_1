@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type JSX } from "react";
+import { useEffect, useState, type JSX } from "react";
 import { goToSection } from "../utils/scrollHelper";
 import { usePageStore } from "../stores/pageStore";
 import { motion } from "motion/react"

@@ -1,4 +1,4 @@
-import { BsGithub, BsLinkedin, BsTwitterX, BsWhatsapp } from "react-icons/bs";
+import { BsGithub, BsTwitterX, BsWhatsapp } from "react-icons/bs";
 import FooterLink from "./FooterLink";
 import { FaEnvelope, FaPhone } from "react-icons/fa";
 

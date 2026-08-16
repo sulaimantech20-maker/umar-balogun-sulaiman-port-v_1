@@ -2,7 +2,6 @@ import { useForm, ValidationError } from "@formspree/react"
 import { useEffect, useState } from "react";
 import { BiCheckCircle } from "react-icons/bi";
 import { BsX } from "react-icons/bs";
-import { FaX } from "react-icons/fa6";
 
 export default function ContactForm(){
 

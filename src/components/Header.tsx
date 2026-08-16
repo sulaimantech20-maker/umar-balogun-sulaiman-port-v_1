@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { NavLinkCtn } from "./NavLinkCtn";
-import { FaHamburger } from "react-icons/fa";
-import { GiHamburger, GiHamburgerMenu } from "react-icons/gi";
+import { GiHamburgerMenu } from "react-icons/gi";
 import { NavLinkCtnHamburger } from "./NavLinkCtnHamburger";
 import {motion} from "motion/react"
 

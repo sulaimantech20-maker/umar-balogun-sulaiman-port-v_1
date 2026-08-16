@@ -5,7 +5,7 @@ import ToolsLibraryCard from "../components/ToolsLibraryCard";
 import { useCheckIfOnPage } from "../hooks/useCheckIfOnPage";
 import { goToSection } from "../utils/scrollHelper";
 import { experiences } from "../docs/exp";
-import { RiReactjsLine, RiTailwindCssLine } from "react-icons/ri";
+import { RiReactjsLine } from "react-icons/ri";
 import { SiAxios, SiTailwindcss } from "react-icons/si";
 import { HiOutlineCircleStack } from "react-icons/hi2";
 import { TbBrandFramerMotion } from "react-icons/tb";

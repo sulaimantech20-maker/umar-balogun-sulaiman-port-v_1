@@ -1,7 +1,4 @@
 import type { IconType } from "react-icons";
-import { BsPhoneFill } from "react-icons/bs";
-import { FaPhone } from "react-icons/fa";
-import { PiPhone } from "react-icons/pi";
 
 
 type ContactCardProps = {
